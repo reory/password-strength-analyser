@@ -1,0 +1,10 @@
+[project]
+name = "password-strength-analyser"
+version = "0.1.0"
+description = "A lightweight, modern, and password analysis tool built with Python, NumPy, and CustomTkinter."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "customtkinter>=6.0.0",
+    "numpy>=2.5.5",
+]

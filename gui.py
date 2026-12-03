@@ -13,7 +13,18 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-def analyse_single_password(password: str):
+# Password scoring weights
+DIGIT_SCORE = 2
+SPECIAL_SCORE = 3
+UPPER_SCORE = 2
+
+# Strength colours
+STRONG_COLOUR = "#2ECC71"
+WEAK_COLOUR = "#E74C3C"
+MODERATE_COLOUR = "#F1C40F"
+
+
+def analyse_single_password(password: str) -> tuple[int, str]:
     """Logic for a single password input"""
 
     if not password:
@@ -22,10 +33,13 @@ def analyse_single_password(password: str):
     # Password length
     length_score = np.clip(len(password), 0, 12)
 
-    # Complexitiy checks
-    has_digit = 2 if re.search(r'\d', password) else 0
-    has_special = 3 if re.search(r'[!@#%£$^&*(),.?":{}|<>]', password) else 0
-    has_upper = 2 if re.search(r'[A-Z]', password) else 0
+    # Complexity checks
+    has_digit = DIGIT_SCORE if re.search(r'\d', password) else 0
+    has_special = (
+        SPECIAL_SCORE if re.search(r'[!@#%£$^&*(),.?":{}|<>]', password) 
+        else 0
+    )
+    has_upper = UPPER_SCORE if re.search(r'[A-Z]', password) else 0
 
     total_score = length_score + has_digit + has_special + has_upper
 
@@ -41,9 +55,11 @@ def analyse_single_password(password: str):
 
     return total_score, label
 
-# GUI setup
 
+# GUI setup
 class PasswordApp(ctk.CTk):
+    """Provide a graphical password strength analysis tool."""
+
     def __init__(self):
         super().__init__()
 
@@ -77,6 +93,7 @@ class PasswordApp(ctk.CTk):
             self, text="Strength: -", font=("Arial", 16, "bold"))
         self.result_label.pack(pady=5)
 
+
     def update_result(self):
         """Update result once password has been entered and processed."""
 
@@ -89,16 +106,17 @@ class PasswordApp(ctk.CTk):
 
         # Change text colour based on strength of password
         if "Strong" in strength:
-            self.result_label.configure(text_color="#2ECC71")
+            self.result_label.configure(text_color=STRONG_COLOUR)
         elif "Weak" in strength:
-            self.result_label.configure(text_color="#E74C3C")
+            self.result_label.configure(text_color=WEAK_COLOUR)
         else:
-            self.result_label.configure(text_color="#F1C40F")
+            self.result_label.configure(text_color=MODERATE_COLOUR)
 
         # The logging action
         logger.info(
             f"Logging Audit Performed | Score: {score} | Strength: {strength}")
         print(f"Log updated for score {score}")
+
 
 if __name__ == "__main__":
     app = PasswordApp()

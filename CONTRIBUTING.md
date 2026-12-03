@@ -1,4 +1,4 @@
-# Contributing to Password Strength Sim 🚀
+# 🔢 Contributing to Password Strength Sim
 
 Thank you for considering contributing!
 

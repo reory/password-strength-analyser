@@ -9,11 +9,11 @@ def analyse_passwords(passwords: list[str]) -> np.ndarray:
     p_array = np.array(passwords)
 
     # Calculate Length Score (capped at 12)
-    # Using np.char.str_len for vectorized length calculation
+    # Using np.char.str_len for vectorised length calculation
     lengths = np.char.str_len(p_array)
     length_scores = np.clip(lengths, 0, 12)
 
-    # Complexity Bonuses (Vectorized checks using list comprehension)
+    # Complexity Bonuses (Vectorised checks using list comprehension)
     has_digit = np.array([1 if re.search(r"\d", p) else 0 for p in passwords])
     has_special = np.array(
         [1 if re.search(r'[!@#£$%^&*(),.?":{}|<>]', p) else 0 for p in passwords]
